@@ -46,12 +46,18 @@ function hideShorts() {
     "ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], ytd-rich-shelf-renderer[feature='SHORTS']"
   ).forEach((el) => (el.style.display = "none"));
 
-  // Кнопка Shorts в меню
+  // Кнопка Shorts в меню — по href и по тексту
   document.querySelectorAll(
     "ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer"
   ).forEach((el) => {
-    if (el.querySelector("a[href='/shorts'], a[href='/shorts/']")) {
-      el.style.display = "none";
+    const a = el.querySelector("a");
+    const href = a ? (a.getAttribute("href") || "") : "";
+    if (
+      href.startsWith("/shorts") ||
+      href.includes("youtube.com/shorts") ||
+      el.textContent.trim() === "Shorts"
+    ) {
+      el.style.setProperty("display", "none", "important");
     }
   });
 
