@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icon</title></head>
+<body>
+<canvas id="c" width="128" height="128"></canvas>
+<br>
+<a id="dl" download="icon.png">Скачать icon.png</a>
+<script>
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+
+  // Фон
+  ctx.fillStyle = '#ff0000';
+  roundRect(ctx, 0, 0, 128, 128, 20);
+  ctx.fill();
+
+  // Молния
+  ctx.fillStyle = 'white';
+  ctx.font = 'bold 72px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('⚡', 64, 64);
+
+  // Перечёркивание
+  ctx.strokeStyle = 'white';
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(20, 20);
+  ctx.lineTo(108, 108);
+  ctx.stroke();
+
+  // Генерируем ссылку
+  document.getElementById('dl').href = canvas.toDataURL('image/png');
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+</script>
+</body>
+</html>
